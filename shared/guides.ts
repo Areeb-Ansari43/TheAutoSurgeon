@@ -623,10 +623,10 @@ const guideEntries: GuideEntry[] = [
   },
   {
     slug: "toyota-hybrid-warning-lights",
-    title: "Toyota Hybrid Warning Lights: Next Steps in Hayes",
+    title: "Toyota Yaris Hybrid Dashboard Symbols & Warning Lights",
     category: "Toyota care",
     summary:
-      "Safe, practical advice on Toyota Yaris, Corolla, Prius and RAV4 hybrid warnings, master warning symbols and brake messages.",
+      "Toyota Yaris, Corolla, Prius and RAV4 hybrid dashboard symbols and meanings: master warning, hybrid system and brake messages, and safe next steps.",
     image: "/assets/photos/diagnostics-tablet.webp",
     readTime: "7 min read",
     relatedService: "Auto Diagnostics",
