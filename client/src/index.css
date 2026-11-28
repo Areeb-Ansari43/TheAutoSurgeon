@@ -972,6 +972,16 @@ p {
 .article-section p {
   font-size: 14px;
 }
+.article-section p + p {
+  margin-top: 14px;
+}
+.article-section p > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--orange, #f26a00);
+  font-weight: 600;
+}
 .symptom-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
