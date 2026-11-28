@@ -11,7 +11,12 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { business, socials, type Service } from "@shared/catalog";
+import {
+  business,
+  servicePriceText,
+  socials,
+  type Service,
+} from "@shared/catalog";
 import { SocialIcon, SocialLinks } from "./Social";
 import type { Guide } from "@shared/guides";
 
@@ -436,7 +441,13 @@ export function ServiceCard({
         <div className="service-bottom">
           <div>
             <span className="price-caption">{service.priceLabel}</span>
-            <strong>£{service.price}</strong>
+            <strong
+              className={
+                service.price === null ? "price-on-inspection" : undefined
+              }
+            >
+              {servicePriceText(service)}
+            </strong>
           </div>
           <span className="service-detail-link">View service</span>
         </div>

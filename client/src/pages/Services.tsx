@@ -6,7 +6,12 @@ import {
   Clock3,
   ShieldCheck,
 } from "lucide-react";
-import { services, labourPrices, business } from "@shared/catalog";
+import {
+  services,
+  labourPrices,
+  business,
+  servicePriceText,
+} from "@shared/catalog";
 import {
   CTA,
   FAQs,
@@ -201,16 +206,33 @@ export function ServiceDetail({ slug }: { slug: string }) {
                 </div>
               ))}
             </div>
+            {service.details?.map(section => (
+              <div className="article-section" key={section.heading}>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map(paragraph => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {section.link && (
+                  <p>
+                    <Link href={section.link.href}>
+                      {section.link.label}
+                      <ArrowRight size={15} />
+                    </Link>
+                  </p>
+                )}
+              </div>
+            ))}
           </div>
           <aside className="detail-sidebar">
             <div className="booking-summary">
               <div className="eyebrow">THE DETAILS</div>
               <h2>{service.name}</h2>
               <span className="price-caption">{service.priceLabel}</span>
-              <div className="detail-price">£{service.price}</div>
+              <div className="detail-price">{servicePriceText(service)}</div>
               <p className="small muted">
-                Labour only unless noted. Parts and any additional work are
-                quoted separately.
+                {service.price === null
+                  ? "Parts and labour are quoted after we inspect the vehicle, before any work starts."
+                  : "Labour only unless noted. Parts and any additional work are quoted separately."}
               </p>
               <div className="timing">
                 <Clock3 size={17} />

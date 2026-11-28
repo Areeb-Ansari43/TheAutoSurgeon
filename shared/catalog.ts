@@ -41,7 +41,8 @@ export type Service = {
   bookingName: string;
   short: string;
   image: string;
-  price: number;
+  /** Labour price in GBP, or null when the job is quoted after inspection. */
+  price: number | null;
   priceLabel: string;
   timing: string;
   tag: string;
@@ -50,7 +51,17 @@ export type Service = {
   includes: string[];
   process: string[];
   faqs: { question: string; answer: string }[];
+  /** Optional longer sections rendered under "Our approach". */
+  details?: {
+    heading: string;
+    paragraphs: string[];
+    link?: { href: string; label: string };
+  }[];
 };
+
+export function servicePriceText(service: Pick<Service, "price">) {
+  return service.price === null ? "Quoted on inspection" : `£${service.price}`;
+}
 
 export const services: Service[] = [
   {
@@ -314,6 +325,171 @@ export const services: Service[] = [
         question: "What does the £60 price cover?",
         answer:
           "Tesla alignment labour starts at £60. Any worn parts or additional work are discussed and quoted separately before you approve them.",
+      },
+    ],
+  },
+  {
+    slug: "car-servicing",
+    name: "Car Servicing",
+    bookingName: "Full Oil Service",
+    short:
+      "Interim and full car servicing in Hayes, matched to your car's schedule, quoted upfront.",
+    image: "engine-oil-pour-wide",
+    price: 50,
+    priceLabel: "Labour from",
+    timing: "Time confirmed when quoting",
+    tag: "ROUTINE CARE",
+    intro:
+      "A car service is planned maintenance: fresh oil and filters, plus a set of checks that catch wear before it turns into a breakdown or a failed MOT. We start from your vehicle's own service schedule, agree the scope and the price with you, then carry out the work and explain what we found.",
+    symptoms: [
+      "A service reminder or spanner symbol on the dashboard",
+      "It has been 12 months or your handbook mileage since the last service",
+      "You have just bought a used car with an unclear service history",
+      "An MOT or a long journey is coming up",
+      "Oil looks dark, or the level drops between checks",
+      "New noises, vibration or a change in how the car drives",
+    ],
+    includes: [
+      "Vehicle-specific oil and filter specification check",
+      "Engine oil and oil filter replacement",
+      "Fluid level checks (coolant, brake, screenwash)",
+      "Tyre tread, pressure and visible damage check",
+      "Brake, steering and suspension visual inspection",
+      "Lights, wipers and battery condition check",
+      "Further filters, plugs or fluids where quoted",
+      "A plain-English summary of anything that needs attention",
+    ],
+    process: [
+      "You tell us the vehicle, mileage and when it was last serviced.",
+      "We check the manufacturer's schedule and quote labour, oil and parts.",
+      "We complete the agreed service and inspection checks.",
+      "We explain what we found, what is urgent and what can wait.",
+    ],
+    details: [
+      {
+        heading: "Interim or full service?",
+        paragraphs: [
+          "An interim service is a lighter visit between full services, typically built around an oil and filter change with safety checks. It suits cars that cover high mileage or do lots of short, stop-start trips around Hayes, Heathrow and the A312.",
+          "A full service goes further, following the items your vehicle's schedule lists for that interval, such as air, cabin or fuel filters, spark plugs or fluid changes. Every car's schedule is different, so we confirm exactly what is included in your quote rather than selling a fixed package.",
+        ],
+      },
+      {
+        heading: "Servicing and your warranty.",
+        paragraphs: [
+          "In the UK you do not have to go back to a main dealer to service a car that is still under warranty. What matters is that the work follows the manufacturer's schedule and uses parts and fluids of a matching specification. Check your warranty terms, and keep your invoices as a record of the work.",
+        ],
+      },
+      {
+        heading: "A service is not an MOT.",
+        paragraphs: [
+          "An MOT is a yearly legal test of roadworthiness and emissions for cars over three years old. A service is maintenance to keep the car healthy. Many drivers book a service shortly before the MOT so that worn tyres, brakes, bulbs or wipers are found and sorted in advance.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does a car service cost in Hayes?",
+        answer:
+          "Our listed labour prices are £30 for an engine oil service and £50 for a full oil service. Oil, filters and any other parts depend on your vehicle and are quoted before work begins, so you know the total in advance.",
+      },
+      {
+        question: "How often should my car be serviced?",
+        answer:
+          "Most cars are due every 12 months or at a set mileage, whichever comes first, but intervals vary by make, engine and driving style. Your handbook or dashboard service reminder gives the schedule for your vehicle.",
+      },
+      {
+        question: "Do you service hybrids, Teslas and premium cars?",
+        answer:
+          "We regularly work on Toyota hybrids, Mercedes-Benz and Tesla vehicles, as well as everyday cars. We check the vehicle-specific requirements before quoting. High-voltage battery repairs are not offered.",
+      },
+      {
+        question: "How long does a service take?",
+        answer:
+          "It depends on the vehicle and the service scope. We confirm the expected time when you book, and contact you before doing anything outside the agreed quote.",
+      },
+    ],
+  },
+  {
+    slug: "suspension-repair",
+    name: "Suspension Repair",
+    bookingName: "Suspension Repair",
+    short:
+      "Knocks, clunks or pulling? Suspension inspection and repair in Hayes, quoted upfront.",
+    image: "workshop-lift",
+    price: null,
+    priceLabel: "Parts and labour",
+    timing: "Inspection first; repair time depends on the parts",
+    tag: "RIDE & HANDLING",
+    intro:
+      "Your suspension keeps the tyres in contact with the road, so it affects steering, braking and tyre wear as much as comfort. Potholes and speed bumps take a toll, and worn parts rarely announce themselves until the car starts knocking or pulling. We put the car on the lift, find the worn or damaged part, and quote parts and labour before any work starts.",
+    symptoms: [
+      "Knocking or clunking over bumps or potholes",
+      "The car pulls to one side or the steering feels vague",
+      "Excessive bouncing or body roll after a bump",
+      "One corner sits lower than the others",
+      "Uneven or rapid tyre wear on the inner or outer edge",
+      "A clunk or creak when turning at low speed",
+    ],
+    includes: [
+      "Lift inspection of springs, shock absorbers and mounts",
+      "Control arm (wishbone) and bush checks",
+      "Drop link, ball joint and track rod end checks",
+      "Front and rear suspension arm replacement where quoted",
+      "Coil spring and shock absorber replacement where quoted",
+      "Advice on wheel alignment after steering or suspension work",
+    ],
+    process: [
+      "We road-test where safe and inspect the suspension on the lift.",
+      "We show or explain the worn part and quote parts and labour.",
+      "Approved parts are fitted and fixings checked.",
+      "We recommend an alignment check if the geometry may have changed.",
+    ],
+    details: [
+      {
+        heading: "Common suspension faults we see.",
+        paragraphs: [
+          "Broken coil springs are one of the most common faults on UK roads. A spring can snap after years of corrosion or a single hard pothole, often with a loud bang followed by a knock. Worn drop links cause a rattle over uneven surfaces, while tired control arm bushes make the steering feel loose and can wear the edge of a tyre.",
+          "Leaking or worn shock absorbers make the car float and bounce, increase stopping distances on rough surfaces and can let the tyres skip in corners. Worn ball joints and track rod ends affect steering precision and, if ignored, can become dangerous.",
+        ],
+      },
+      {
+        heading: "After a pothole or kerb impact.",
+        paragraphs: [
+          "If you have hit a pothole or kerb hard and the steering wheel is now off-centre, the car pulls or there is a new noise, get it checked before the next long journey. Damage to an arm or track rod end can also knock the wheel alignment out, which wears tyres quickly.",
+        ],
+        link: {
+          href: "/guides/after-a-pothole-or-kerb-hit",
+          label: "What to check after a pothole or kerb hit",
+        },
+      },
+      {
+        heading: "Suspension and the MOT.",
+        paragraphs: [
+          "Broken springs, excessive play in joints or bushes, and leaking shock absorbers can all lead to an MOT failure. Getting the suspension inspected before the test gives you time to have parts quoted and fitted on your terms.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does suspension repair cost?",
+        answer:
+          "It depends on the part and the vehicle. Front and rear suspension arms, springs and shock absorbers are quoted for parts and labour after inspection, and nothing is replaced until you approve the price.",
+      },
+      {
+        question:
+          "Is it safe to drive with a broken spring or knocking suspension?",
+        answer:
+          "A broken spring can damage the tyre or affect handling, and a worn joint can affect steering. If you hear a sudden bang, the car leans or the steering changes, drive slowly to a safe place and call us on 07767 909397 for advice.",
+      },
+      {
+        question: "Do I need wheel alignment after suspension work?",
+        answer:
+          "Often, yes. Replacing arms, track rod ends or other steering parts can change the geometry. Wheel alignment labour is £50, and we will tell you if it is recommended for your repair.",
+      },
+      {
+        question: "Should springs and shock absorbers be replaced in pairs?",
+        answer:
+          "Usually, yes. Replacing them on both sides of the same axle keeps the car level and balanced. We explain the options when quoting.",
       },
     ],
   },
