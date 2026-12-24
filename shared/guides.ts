@@ -699,7 +699,7 @@ const guideEntries: GuideEntry[] = [
   },
   {
     slug: "mercedes-warning-lights-service",
-    title: "Mercedes Warning Lights & Service Messages Explained",
+    title: "Mercedes-Benz Dashboard Warning Lights & Service Messages",
     category: "Mercedes care",
     summary:
       "Demystifying Mercedes A-Class, C-Class, E-Class and GLC ASSYST PLUS service reminders, brake pad wear alerts and engine warnings in Hayes.",

@@ -12,7 +12,7 @@ export type PageMeta = {
 export const staticPages: PageMeta[] = [
   {
     path: "/",
-    title: "The Auto Surgeon — Precision Car Care in Hayes",
+    title: "Car Repair Garage in Hayes, UB3 — The Auto Surgeon",
     description:
       "Car repairs, emergency vehicle help, tyres, brakes, wheel alignment and diagnostics in Hayes UB3. Call The Auto Surgeon for fast, quality car care.",
     image: "/assets/photos/hero-orange-caliper.webp",
