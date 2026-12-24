@@ -603,6 +603,7 @@ export function SiteFooter() {
               <br />
               Sunday by appointment
             </p>
+            <p>All types of payment accepted</p>
             <a href={`mailto:${business.email}`}>{business.email}</a>
             <SocialLinks className="social-icons footer-socials" />
             <Link href="/contact" className="footer-directions">

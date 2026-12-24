@@ -6,6 +6,7 @@ export const business = {
   email: "admin@theautosurgeon.co.uk",
   address: "Unit 3 Squirrels Trading Estate, Viveash Close, Hayes UB3 4RZ",
   maps: "https://www.google.com/maps/search/?api=1&query=Unit+3+Squirrels+Trading+Estate+Viveash+Close+Hayes+UB3+4RZ",
+  payment: "We accept all types of payment, whichever is easiest for you.",
 };
 
 /** Official social profiles. Used in the UI and as schema.org `sameAs`. */

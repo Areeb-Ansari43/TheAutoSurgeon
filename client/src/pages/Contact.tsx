@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Check,
   Clock3,
+  CreditCard,
   Loader2,
   Mail,
   MapPin,
@@ -17,7 +18,8 @@ import { trpc } from "@/lib/trpc";
 import { formError } from "@/lib/formErrors";
 import {
   isStaticCloudflareDeployment,
-  submitStaticInquiry,
+  randomId,
+  sendInquiryToWhatsApp,
 } from "@/lib/staticInquiry";
 import { PageIntro, SectionHead } from "@/components/Site";
 import { RequestConfirmation } from "./Request";
@@ -47,7 +49,7 @@ export default function Contact() {
     message: "",
     consent: false,
   });
-  const [requestKey] = useState(() => crypto.randomUUID());
+  const [requestKey] = useState(() => randomId());
   const [error, setError] = useState("");
   const [reference, setReference] = useState("");
   const [, navigate] = useLocation();
@@ -64,22 +66,14 @@ export default function Contact() {
     setError("");
     if (mutation.isPending) return;
     if (isStaticCloudflareDeployment()) {
-      try {
-        const emailReference = await submitStaticInquiry({
-          kind: "contact",
-          name: fields.name,
-          email: fields.email,
-          phone: fields.phone,
-          subject: fields.subject,
-          message: fields.message,
-        });
-        setReference(emailReference);
-        navigate(
-          `/thank-you?type=contact&reference=${encodeURIComponent(emailReference)}`
-        );
-      } catch (err) {
-        setError(formError(err));
-      }
+      sendInquiryToWhatsApp({
+        kind: "contact",
+        name: fields.name,
+        email: fields.email,
+        phone: fields.phone,
+        subject: fields.subject,
+        message: fields.message,
+      });
       return;
     }
     try {
@@ -164,7 +158,7 @@ export default function Contact() {
             <span className="orange-text">Right here in Hayes.</span>
           </>
         }
-        description="The quickest way to reach us is a WhatsApp message. Prefer email? Answer a few quick questions below and we’ll reply within 24–48 hours."
+        description="The quickest way to reach us is WhatsApp. Message us directly, or answer a few quick questions below and we’ll open WhatsApp with your message written out."
       >
         <div className="intro-buttons">
           <a href="#whatsapp" className="btn btn-primary">
@@ -234,6 +228,15 @@ export default function Contact() {
                   <br />
                   Sunday by appointment—please call.
                 </p>
+              </div>
+            </div>
+            <div className="contact-row">
+              <span className="icon-box">
+                <CreditCard size={21} />
+              </span>
+              <div>
+                <h3>Payment</h3>
+                <p>{business.payment}</p>
               </div>
             </div>
             <div className="map-frame-wrap">
@@ -433,15 +436,15 @@ export default function Contact() {
                         </>
                       ) : (
                         <>
-                          Send your message <ArrowRight size={16} />
+                          Send message on WhatsApp <ArrowRight size={16} />
                         </>
                       )}
                     </button>
                   )}
                 </div>
                 <p className="step-footnote">
-                  We’ll email you a confirmation and reply within 24–48 hours.
-                  Need an answer sooner? Use WhatsApp above.
+                  This opens WhatsApp with your message filled in. Press send
+                  in WhatsApp to reach the workshop.
                 </p>
               </form>
             )}

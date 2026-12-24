@@ -16,7 +16,8 @@ import { trpc } from "@/lib/trpc";
 import { formError } from "@/lib/formErrors";
 import {
   isStaticCloudflareDeployment,
-  submitStaticInquiry,
+  randomId,
+  sendInquiryToWhatsApp,
 } from "@/lib/staticInquiry";
 import { PageIntro } from "@/components/Site";
 
@@ -121,7 +122,7 @@ export default function RequestPage({
     notes: queryValue("notes"),
     consent: false,
   });
-  const [requestKey] = useState(() => crypto.randomUUID());
+  const [requestKey] = useState(() => randomId());
   const [reference, setReference] = useState("");
   const [status, setStatus] = useState("requested");
   const [error, setError] = useState("");
@@ -172,27 +173,19 @@ export default function RequestPage({
       return;
     }
     if (isStaticCloudflareDeployment()) {
-      try {
-        const emailReference = await submitStaticInquiry({
-          kind,
-          name: fields.name,
-          email: fields.email,
-          phone: fields.phone,
-          registration: fields.registration,
-          vehicle: fields.vehicle,
-          postcode: fields.postcode,
-          service: fields.service,
-          date: kind === "booking" ? fields.date : undefined,
-          time: kind === "booking" ? fields.time : undefined,
-          notes: fields.notes,
-        });
-        setReference(emailReference);
-        navigate(
-          `/thank-you?type=${kind}&reference=${encodeURIComponent(emailReference)}`
-        );
-      } catch (err) {
-        setError(formError(err));
-      }
+      sendInquiryToWhatsApp({
+        kind,
+        name: fields.name,
+        email: fields.email,
+        phone: fields.phone,
+        registration: fields.registration,
+        vehicle: fields.vehicle,
+        postcode: fields.postcode,
+        service: fields.service,
+        date: kind === "booking" ? fields.date : undefined,
+        time: kind === "booking" ? fields.time : undefined,
+        notes: fields.notes,
+      });
       return;
     }
     try {
@@ -237,8 +230,8 @@ export default function RequestPage({
         }
         description={
           isBooking
-            ? "Tell us about your vehicle and choose a preferred time. We’ll save your request so the workshop can review it and confirm the appointment."
-            : "Send your registration and the work you need. We’ll save your inquiry so the workshop can discuss an accurate quote with you."
+            ? "Tell us about your vehicle and choose a preferred time. We’ll open WhatsApp with your request written out so the workshop can confirm the appointment."
+            : "Send your registration and the work you need. We’ll open WhatsApp with your details written out so the workshop can give you an accurate quote."
         }
       />
       <section className="section section-alt">
@@ -468,7 +461,7 @@ export default function RequestPage({
                         marginRight: 6,
                       }}
                     />
-                    Saved securely for the workshop.
+                    Opens WhatsApp to send to the workshop.
                   </p>
                   <button
                     className="btn btn-primary"
@@ -482,8 +475,8 @@ export default function RequestPage({
                     ) : (
                       <>
                         {isBooking
-                          ? "Send appointment request"
-                          : "Send quote request"}
+                          ? "Send request on WhatsApp"
+                          : "Send quote request on WhatsApp"}
                         <ArrowRight size={17} />
                       </>
                     )}
@@ -501,7 +494,8 @@ export default function RequestPage({
                   <ul className="check-list">
                     <li>
                       <Check size={15} />
-                      Your request is saved with a unique reference.
+                      WhatsApp opens with your request written out. Press send
+                      to reach the workshop.
                     </li>
                     <li>
                       <Check size={15} />
@@ -511,6 +505,10 @@ export default function RequestPage({
                       <Check size={15} />
                       You confirm availability and the agreed work with the
                       team.
+                    </li>
+                    <li>
+                      <Check size={15} />
+                      {business.payment}
                     </li>
                   </ul>
                   <div className="timing">

@@ -495,7 +495,8 @@ export function Pricing() {
               <ShieldCheck size={17} />
               <p>
                 Labour only, except TPMS sensor change which includes the part.
-                Final scope and full price confirmed before work.
+                Final scope and full price confirmed before work.{" "}
+                {business.payment}
               </p>
             </div>
           </div>
