@@ -175,13 +175,17 @@ export function pageHead(path: string) {
       },
       areaServed: "Hayes",
       image: `${origin}/assets/photos/${service.image}.webp`,
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "GBP",
-        price: service.price,
-        url: pageUrl,
-        availability: "https://schema.org/InStock",
-      },
+      ...(service.price === null
+        ? {}
+        : {
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "GBP",
+              price: service.price,
+              url: pageUrl,
+              availability: "https://schema.org/InStock",
+            },
+          }),
     });
 
     if (service.faqs && service.faqs.length > 0) {

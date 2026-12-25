@@ -10,7 +10,11 @@ import {
   Wrench,
 } from "lucide-react";
 import { guides, guideCategories, type Guide } from "@shared/guides";
-import { services as catalogServices, business } from "@shared/catalog";
+import {
+  services as catalogServices,
+  business,
+  servicePriceText,
+} from "@shared/catalog";
 import { WorkshopGallery, PageIntro, GuideCard, FAQs } from "@/components/Site";
 import { SocialLinks } from "@/components/Social";
 
@@ -919,7 +923,7 @@ function GuideArticle({
               <strong>{relatedService?.name || guide.relatedService}</strong>
               {relatedService && (
                 <span className="toc-price">
-                  {relatedService.priceLabel} £{relatedService.price}
+                  {relatedService.priceLabel} {servicePriceText(relatedService)}
                 </span>
               )}
               <Link href={relatedServiceHref} className="btn btn-primary">
